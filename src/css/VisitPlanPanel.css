@@ -1,0 +1,156 @@
+.vp-wrap {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+}
+
+.vp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.vp-header h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.vp-sub {
+    margin: 6px 0 0 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.vp-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.vp-btn {
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-weight: 800;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+
+.vp-btn.primary {
+    background: #2563eb;
+    color: #fff;
+    border-color: #2563eb;
+}
+
+.vp-btn.ghost {
+    background: #f1f5f9;
+    color: #334155;
+    border-color: var(--border);
+}
+
+.vp-status {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+.vp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.vp-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    background: #fbfdff;
+}
+
+.vp-card h4 {
+    margin: 0 0 8px 0;
+    font-size: 14px;
+}
+
+.vp-card textarea,
+.vp-acc-body textarea {
+    width: 100%;
+    min-height: 110px;
+    resize: vertical;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    padding: 10px;
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+    background: white;
+}
+
+.vp-accordion {
+    margin-top: 16px;
+    border-top: 1px dashed var(--border);
+    padding-top: 14px;
+}
+
+.vp-acc-title h4 {
+    margin: 0;
+    font-size: 14px;
+}
+
+.vp-acc-item {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: white;
+    margin-top: 10px;
+    overflow: hidden;
+}
+
+.vp-acc-btn {
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 12px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+.vp-acc-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.vp-acc-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: #e8f0fe;
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+}
+
+.vp-acc-text {
+    font-weight: 800;
+    color: var(--text);
+}
+
+.vp-acc-arrow {
+    color: var(--muted);
+    font-weight: 900;
+}
+
+.vp-acc-body {
+    padding: 12px;
+    border-top: 1px solid var(--border);
+    background: #fbfdff;
+}
+
+@media (max-width: 900px) {
+    .vp-grid { grid-template-columns: 1fr; }
+}

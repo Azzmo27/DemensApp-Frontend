@@ -10,20 +10,31 @@ function App() {
     const [activePage, setActivePage] = useState("dashboard");
     const [residents, setResidents] = useState([]);
     const [selectedResident, setSelectedResident] = useState(null);
+    const [search, setSearch] = useState("");
 
-    // ✅ NY: seneste event pr beboer
+    // ✅ seneste event pr beboer
     const [latestEventByResident, setLatestEventByResident] = useState({});
+
+    // normaliser søgning: fjern mellemrum og bindestreger
+    const normalizedSearch = search.toLowerCase().replace(/[\s-]/g, "");
+
+    const filteredResidents = residents.filter((r) => {
+        const name = (r.name || "").toLowerCase();
+        const cpr = (r.cprNumber || "").toLowerCase().replace(/[\s-]/g, "");
+        return (
+            name.includes(search.toLowerCase()) ||
+            cpr.includes(normalizedSearch)
+        );
+    });
 
     useEffect(() => {
         (async () => {
             const data = await getResidents();
             setResidents(data);
 
-            // ✅ Hent seneste hændelse pr beboer (til badges)
             const results = await Promise.all(
                 data.map(async (r) => {
                     const evs = await getEvents(r.id).catch(() => []);
-                    // Tag seneste afsluttede ellers den seneste startede
                     const lastFinished = evs.find((e) => e.endTime) || evs[0] || null;
                     return [r.id, lastFinished];
                 })
@@ -42,12 +53,21 @@ function App() {
                 {activePage === "dashboard" && (
                     <div className="dashboard">
                         <h2>Overblik</h2>
+
+                        <input
+                            className="resident-search"
+                            type="text"
+                            placeholder="Søg efter navn eller CPR..."
+                            value={search}
+                            onChange={(e) => setSearch(e.target.value)}
+                        />
+
                         <p className="muted">
                             Vælg en beboer for at se observationer, hændelser, medicin og besøgsplan.
                         </p>
 
                         <div className="resident-grid">
-                            {residents.map((r) => {
+                            {filteredResidents.map((r) => {
                                 const last = latestEventByResident[r.id];
 
                                 return (
@@ -59,18 +79,26 @@ function App() {
                                             setActivePage("residents");
                                         }}
                                     >
-                                        <img src={r.avatar || "/default-avatar.png"} alt={r.name} />
+                                        {r.avatar ? (
+                                            <img src={r.avatar} alt={r.name} />
+                                        ) : (
+                                            <div className="avatar-icon">
+                                                <svg viewBox="0 0 24 24">
+                                                    <path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z" />
+                                                </svg>
+                                            </div>
+                                        )}
 
                                         <div className="resident-card-info">
                                             <h3>{r.name}</h3>
+                                            <p className="cpr">CPR: {r.cprNumber}</p>
                                             <p>Værelse {r.roomNumber}</p>
 
-                                            {/* ✅ STATUS BADGE */}
                                             {last ? (
                                                 <span className={`badge badge-${last.type}`}>
-                          {last.type} •{" "}
+                                                    {last.type} •{" "}
                                                     {new Date(last.endTime || last.startTime).toLocaleDateString()}
-                        </span>
+                                                </span>
                                             ) : (
                                                 <span className="badge badge-none">Ingen hændelser</span>
                                             )}
@@ -79,6 +107,13 @@ function App() {
                                 );
                             })}
                         </div>
+
+                        {/* hvis ingen matches */}
+                        {filteredResidents.length === 0 && (
+                            <p className="muted" style={{ marginTop: "12px" }}>
+                                Ingen beboere matcher søgningen.
+                            </p>
+                        )}
                     </div>
                 )}
 
@@ -90,7 +125,6 @@ function App() {
                             <ResidentList
                                 onSelect={(r) => {
                                     setSelectedResident(r);
-                                    // optional: skift automatisk til detaljer
                                 }}
                             />
                         </aside>

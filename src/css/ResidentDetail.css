@@ -31,7 +31,7 @@
 }
 
 .tabs button.active {
-    background-color: #4CAF50;
+    background-color: #0f0fd2;
     color: white;
 }
 
@@ -77,7 +77,7 @@
 
 .visit-plan-tab h4 {
     margin-top: 10px;
-    color: #4CAF50;
+    color: #0f0fd2;
 }
 
 .visit-plan-tab p {
@@ -100,7 +100,7 @@
 }
 
 .tabs .active {
-    background: #4CAF50;
+    background: #0f0fd2;
     color: white;
 }
 
@@ -150,7 +150,7 @@
 .timeline-dot {
     width: 10px;
     height: 10px;
-    background: #4CAF50;
+    background: #0f0fd2;
     border-radius: 50%;
     position: absolute;
     left: -26px;
@@ -194,4 +194,162 @@
     margin-top: 20px;
     border-radius: 12px;
     box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+.visitplan-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:14px;
+    margin-bottom:14px;
+}
+
+.visitplan-actions{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.btn-primary{
+    background:#2563eb;
+    border:1px solid #2563eb;
+    color:white;
+    padding:10px 14px;
+    border-radius:12px;
+    font-weight:800;
+    cursor:pointer;
+}
+
+.btn-ghost{
+    background:#f1f5f9;
+    border:1px solid var(--border);
+    color:#334155;
+    padding:10px 14px;
+    border-radius:12px;
+    font-weight:800;
+    cursor:pointer;
+}
+
+.save-status{
+    font-size:12px;
+    font-weight:700;
+    color:var(--muted);
+}
+
+.visitplan-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:12px;
+}
+
+.visitplan-section{
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:12px;
+    background:#fbfdff;
+}
+
+.visitplan-section h3{
+    margin:0 0 8px 0;
+    font-size:14px;
+}
+
+.visitplan-section p{
+    margin:0;
+    color:#334155;
+    line-height:1.45;
+}
+
+.visitplan-section textarea{
+    width:100%;
+    min-height:110px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:10px;
+    font-family:inherit;
+    font-size:13px;
+    resize:vertical;
+}
+
+.visitplan-accordion{
+    margin-top:16px;
+    border-top:1px dashed var(--border);
+    padding-top:14px;
+}
+
+.acc-item{
+    border:1px solid var(--border);
+    border-radius:12px;
+    overflow:hidden;
+    margin-top:10px;
+    background:white;
+}
+
+.acc-btn{
+    width:100%;
+    background:transparent;
+    border:none;
+    cursor:pointer;
+    padding:12px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.acc-left{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.acc-icon{
+    width:34px;
+    height:34px;
+    border-radius:10px;
+    background:#e8f0fe;
+    display:grid;
+    place-items:center;
+    font-size:16px;
+}
+
+.acc-title{
+    font-weight:900;
+    color:var(--text);
+}
+
+.acc-arrow{
+    font-weight:900;
+    color:var(--muted);
+}
+
+.acc-body{
+    padding:12px;
+    border-top:1px solid var(--border);
+    background:#fbfdff;
+}
+
+.plan-text{
+    margin:0;
+    color:#334155;
+    line-height:1.5;
+}
+
+@media (max-width: 900px){
+    .visitplan-grid{ grid-template-columns: 1fr; }
+}
+.avatar-icon,
+.resident-avatar-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.avatar-icon svg,
+.resident-avatar-icon svg {
+    width: 28px;
+    height: 28px;
+    fill: #64748b;
 }
